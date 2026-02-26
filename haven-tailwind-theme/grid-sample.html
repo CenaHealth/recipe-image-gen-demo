@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind Grid Sample</title>
+    <link rel="stylesheet" href="dist/output.css">
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #fff;
+            /* gray-900 */
+        }
+
+        #grid-container {
+            display: grid;
+            width: 100vw;
+            height: 100vh;
+            /* Gaps: 1px inline (column-gap), 4px block (row-gap) */
+            column-gap: 1px;
+            row-gap: 4px;
+            /* Transition for smooth "growth" effect */
+            transition: grid-template-columns 0.3s ease, grid-template-rows 0.3s ease;
+        }
+
+        .grid-cell {
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+            transition: transform 0.2s;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="grid-container"></div>
+
+    <script>
+        const container = document.getElementById('grid-container');
+
+        // Configuration
+        const COLS = 11;
+        const ROWS = 18;
+        const TOTAL_CELLS = COLS * ROWS;
+
+        const colorGroups = ['teal', 'emerald', 'green', 'lime', 'yellow', 'amber', 'orange', 'red', 'rose', 'pink', 'fuchsia', 'violet', 'purple', 'indigo', 'blue', 'sky', 'cyan', 'sand'];
+        const shades = [
+            '950', '900', '800', '700', '600', '500', '400', '300', '200', '100', '50'
+        ];
+
+        // Generate full ordered list of tokens
+        const allColorTokens = [];
+        colorGroups.forEach(group => {
+            shades.forEach(shade => {
+                allColorTokens.push(`var(--color-${group}-${shade})`);
+            });
+        });
+
+        // Initialize Grid Layout
+        // We initialize with all 1fr
+        let defaultColTemplate = Array(COLS).fill('1fr').join(' ');
+        let defaultRowTemplate = Array(ROWS).fill('1fr').join(' ');
+
+        container.style.gridTemplateColumns = defaultColTemplate;
+        container.style.gridTemplateRows = defaultRowTemplate;
+
+        // Generate Cells
+        for (let i = 0; i < TOTAL_CELLS; i++) {
+            const div = document.createElement('div');
+            div.className = 'grid-cell';
+            div.style.backgroundColor = allColorTokens[i % allColorTokens.length];
+            div.dataset.index = i;
+
+            // Calculate row and col for this cell (0-indexed)
+            const colIndex = i % COLS;
+            const rowIndex = Math.floor(i / COLS);
+
+            div.dataset.col = colIndex;
+            div.dataset.row = rowIndex;
+
+            // Hover Events
+            div.addEventListener('mouseenter', () => {
+                updateGrid(rowIndex, colIndex);
+            });
+
+            container.appendChild(div);
+        }
+
+        // Reset on container mouseline if needed, or just keep last state?
+        // Usually grid samples reset when you leave the grid.
+        container.addEventListener('mouseleave', () => {
+            container.style.gridTemplateColumns = defaultColTemplate;
+            container.style.gridTemplateRows = defaultRowTemplate;
+        });
+
+        function updateGrid(activeRow, activeCol) {
+            // Create new templates where the active row/col is 2fr, others 1fr
+
+            const colTemplate = Array.from({ length: COLS }, (_, i) => i === activeCol ? '5fr' : '1fr').join(' ');
+            const rowTemplate = Array.from({ length: ROWS }, (_, i) => i === activeRow ? '5fr' : '1fr').join(' ');
+
+            container.style.gridTemplateColumns = colTemplate;
+            container.style.gridTemplateRows = rowTemplate;
+        }
+
+    </script>
+</body>
+
+</html>

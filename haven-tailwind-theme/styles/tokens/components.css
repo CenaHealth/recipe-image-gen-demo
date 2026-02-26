@@ -1,0 +1,1445 @@
+/* ===================================
+   PAGE LAYOUT
+   =================================== */
+
+body {
+    @apply font-sans bg-gray-50 text-gray-900;
+    @apply dark:bg-neutral-900 dark:text-neutral-100;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    @apply font-bold text-gray-900 dark:text-white;
+}
+
+h1 {
+    @apply text-3xl mb-6;
+}
+
+h2 {
+    @apply text-2xl mb-4;
+}
+
+h3 {
+    @apply text-xl mb-3;
+}
+
+section {
+    @apply mb-8;
+}
+
+/* Form layout helpers */
+form>div {
+    @apply mb-4;
+}
+
+/* ===================================
+   SIDEBAR TOGGLE
+   =================================== */
+
+.sidebar-toggle-bar {
+    @apply sticky top-0 inset-x-0 z-20 bg-white border-y px-4 sm:px-6 md:px-8 lg:hidden;
+    @apply dark:bg-neutral-800 dark:border-neutral-700;
+}
+
+.sidebar-toggle-btn {
+    @apply text-gray-500 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-300;
+    @apply dark:text-gray-400 dark:hover:text-gray-300;
+}
+
+/* ===================================
+   FIELDSETS
+   =================================== */
+
+/* Main fieldset - used for form sections */
+fieldset {
+    @apply space-y-3 p-6 border border-gray-200 rounded-lg;
+    @apply dark:border-neutral-700;
+}
+
+/* Nested fieldset - used for sub-sections */
+fieldset fieldset {
+    @apply p-4 bg-gray-50 dark:bg-neutral-800;
+}
+
+/* Fieldset legend */
+legend {
+    @apply text-lg font-semibold text-gray-800 px-2;
+    @apply dark:text-white;
+    margin-bottom: 0.25rem;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* Nested fieldset legend (smaller) */
+fieldset fieldset legend {
+    @apply text-sm font-medium;
+}
+
+/* ===================================
+   FORM ELEMENTS
+   =================================== */
+
+/* Base input styling - applies to all text-like inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+select,
+textarea {
+    @apply py-2.5 sm:py-3 px-4 block w-full border-gray-200 rounded-lg text-sm dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500;
+}
+
+
+
+
+/* Select specific padding */
+select {
+    @apply pe-9;
+}
+
+/* Focus states */
+input:focus,
+select:focus,
+textarea:focus {
+    @apply focus:border-primary-500 focus:ring-primary-500 dark:focus:ring-neutral-600;
+}
+
+/* Disabled states */
+input:disabled,
+select:disabled,
+textarea:disabled {
+    @apply disabled:opacity-50 disabled:pointer-events-none;
+}
+
+/* Base label styling */
+label {
+    @apply block text-sm font-medium mb-2 text-gray-700 dark:text-gray-200;
+}
+
+/* ===================================
+   RADIO BUTTONS
+   =================================== */
+
+/* Radio button input */
+input[type="radio"] {
+    @apply shrink-0 mt-0.5 border-gray-200 rounded-full text-primary-600;
+    @apply focus:ring-primary-500;
+    @apply checked:border-primary-500;
+    @apply disabled:opacity-50 disabled:pointer-events-none;
+    @apply dark:bg-neutral-800 dark:border-neutral-700;
+    @apply dark:checked:bg-primary-500 dark:checked:border-primary-500;
+    @apply dark:focus:ring-offset-neutral-800;
+}
+
+/* Radio button with label wrapper */
+.radio-label {
+    @apply flex p-3 w-full bg-white border border-gray-200 rounded-lg text-sm;
+    @apply focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500;
+    @apply dark:bg-neutral-900 dark:border-neutral-700;
+}
+
+.radio-label span {
+    @apply text-sm text-gray-500 ms-3 dark:text-neutral-400;
+}
+
+/* ===================================
+   CHECKBOXES
+   =================================== */
+
+/* Checkbox input */
+input[type="checkbox"] {
+    @apply shrink-0 mt-0.5 border-gray-200 rounded text-primary-600;
+    @apply focus:ring-primary-500;
+    @apply checked:border-primary-500;
+    @apply disabled:opacity-50 disabled:pointer-events-none;
+    @apply dark:bg-neutral-800 dark:border-neutral-700;
+    @apply dark:checked:bg-primary-500 dark:checked:border-primary-500;
+    @apply dark:focus:ring-offset-neutral-800;
+}
+
+/* Checkbox with label wrapper */
+.checkbox-label {
+    @apply flex p-3 w-full bg-white border border-gray-200 rounded-lg text-sm;
+    @apply focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500;
+    @apply dark:bg-neutral-900 dark:border-neutral-700;
+}
+
+.checkbox-label span {
+    @apply text-sm text-gray-500 ms-3 dark:text-neutral-400;
+}
+
+/* Schedule checkbox - themed checkbox for weekly meal availability */
+.schedule-checkbox {
+    @apply size-4 rounded border-gray-300 cursor-pointer;
+    accent-color: var(--color-primary-600);
+}
+
+.schedule-checkbox:focus {
+    outline: 2px solid var(--color-primary-300);
+    outline-offset: 2px;
+}
+
+/* ===================================
+   BUTTONS
+   =================================== */
+
+/* Default button styles - apply to ALL buttons */
+/* Default button styles - apply to ALL buttons */
+button,
+[type="button"],
+[type="submit"],
+[type="reset"] {
+    @apply inline-flex items-center text-sm font-medium rounded-lg border border-transparent;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+    @apply disabled:opacity-50 disabled:pointer-events-none;
+    @apply dark:focus:ring-offset-neutral-800;
+    cursor: pointer;
+}
+
+/* Primary Button Variant */
+.btn-primary {
+    @apply py-3 px-4 gap-x-2 bg-primary-600 text-white hover:bg-primary-700;
+}
+
+/* Variant classes can override defaults */
+.btn-secondary {
+    @apply py-3 px-4 gap-x-2 bg-secondary-600 hover:bg-secondary-700 focus:ring-secondary-500;
+}
+
+.btn-outline {
+    @apply py-3 px-4 gap-x-2 justify-center bg-transparent border-gray-300 text-gray-700;
+    @apply hover:bg-gray-50;
+    @apply dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800;
+}
+
+.btn-danger {
+    @apply py-3 px-4 gap-x-2 bg-transparent border-error-300 text-error-600;
+    @apply hover:bg-error-50 hover:border-error-400;
+    @apply dark:border-error-700 dark:text-error-400 dark:hover:bg-error-900;
+}
+
+/* Button size variants */
+.btn-sm {
+    @apply py-2 px-3 text-xs gap-x-1.5;
+}
+
+.btn-xs {
+    @apply py-1 px-2 text-xs gap-x-1;
+}
+
+/* ===================================
+   BADGES
+   =================================== */
+
+/* Base badge styles */
+.badge {
+    @apply inline-flex items-center text-xs font-bold uppercase tracking-wider px-2 py-1 rounded whitespace-nowrap;
+}
+
+/* Badge color variants */
+.badge-primary {
+    @apply text-primary-600 bg-primary-50 border border-primary-200;
+}
+
+.badge-secondary {
+    @apply text-secondary-600 bg-secondary-50 border border-secondary-200;
+}
+
+.badge-success {
+    @apply text-success-600 bg-success-50 border border-success-200;
+}
+
+.badge-warning {
+    @apply text-warning-600 bg-warning-50 border border-warning-200;
+}
+
+.badge-error {
+    @apply text-error-600 bg-error-50 border border-error-200;
+}
+
+.badge-info {
+    @apply text-info-600 bg-info-50 border border-info-200;
+}
+
+/* Pill-shaped badge variant (for tags, status in tables) */
+.badge-pill {
+    @apply rounded-full;
+}
+
+/* Compact badge for use in tables and dense layouts */
+.badge-sm {
+    @apply text-[10px] px-1.5 py-0.5 font-semibold;
+}
+
+/* ===================================
+   LAYOUT
+   =================================== */
+
+/* Card component */
+.card {
+    @apply flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl dark:bg-neutral-900 dark:border-neutral-700 dark:shadow-neutral-700/70;
+}
+
+.card-header {
+    @apply px-4 py-3 md:px-5 md:py-4 border-b border-gray-200;
+    @apply dark:border-neutral-700;
+}
+
+.card-title {
+    @apply text-lg font-semibold text-gray-800 mb-0;
+    @apply dark:text-neutral-200;
+}
+
+.card-subtitle {
+    @apply text-sm text-gray-500 mt-0.5;
+    @apply dark:text-neutral-400;
+}
+
+.card-body {
+    @apply p-4 md:p-5;
+}
+
+.card-footer {
+    @apply px-4 py-3 md:px-5 md:py-4 border-t border-gray-200;
+    @apply dark:border-neutral-700;
+}
+
+/* Space between sibling fieldsets and other block elements inside card body */
+.card-body>*+* {
+    @apply mt-4;
+}
+
+/* Container */
+.container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* ===================================
+   LAYOUT HELPERS
+   =================================== */
+
+/* Two-column grid (stacks on mobile) */
+.grid-2 {
+    @apply grid sm:grid-cols-2 gap-4;
+}
+
+/* Form field spacing */
+.form-section {
+    @apply space-y-4;
+}
+
+/* Required field indicator */
+.required::after {
+    content: "*";
+    @apply text-error-500 ml-1;
+}
+
+/* ===================================
+   PAGE HEADER
+   =================================== */
+
+/* Page header - flex row with title left, actions right */
+.page-header {
+    @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6;
+}
+
+.page-header h1 {
+    @apply mb-0;
+}
+
+/* ===================================
+   BREADCRUMBS
+   =================================== */
+
+/* Breadcrumb navigation */
+.breadcrumb {
+    @apply flex items-center text-sm mb-4;
+}
+
+.breadcrumb a {
+    @apply text-gray-500 hover:text-primary-600;
+    @apply dark:text-neutral-400 dark:hover:text-primary-400;
+}
+
+.breadcrumb-separator {
+    @apply mx-2 text-gray-400;
+    @apply dark:text-neutral-500;
+}
+
+.breadcrumb-current {
+    @apply text-gray-800 font-medium;
+    @apply dark:text-neutral-200;
+}
+
+/* ===================================
+   DATA TABLES
+   =================================== */
+
+/* Table container - bordered, rounded wrapper */
+/* Table container - bordered, rounded wrapper */
+.data-table {
+    @apply border border-gray-200 rounded-xl overflow-hidden;
+    @apply dark:border-neutral-700;
+}
+
+.data-table table {
+    @apply min-w-full;
+    @apply dark:divide-neutral-700;
+}
+
+.data-table thead {
+    @apply bg-gray-50;
+    @apply dark:bg-neutral-700;
+}
+
+.data-table th {
+    @apply px-4 py-3 text-start text-xs font-medium text-gray-500 uppercase tracking-wider;
+    @apply dark:text-neutral-400;
+}
+
+/* Right-align numeric columns */
+.data-table th.text-end,
+.data-table td.text-end {
+    @apply text-end;
+}
+
+/* Center-align (for checkboxes, toggles) */
+.data-table th.text-center,
+.data-table td.text-center {
+    @apply text-center;
+}
+
+.data-table td {
+    @apply px-4 py-3 text-sm text-gray-600;
+    @apply dark:text-neutral-400;
+}
+
+/* Primary cell (e.g. name column) - bolder text */
+.data-table td.cell-primary {
+    @apply font-semibold text-gray-800;
+    @apply dark:text-neutral-200;
+}
+
+.data-table tbody tr {
+    @apply bg-white border-b border-gray-100;
+    @apply hover:bg-gray-50;
+    @apply dark:bg-neutral-800 dark:border-neutral-700 dark:hover:bg-neutral-700;
+}
+
+.data-table tbody tr:last-child {
+    @apply border-b-0;
+}
+
+/* Section header rows (e.g., "Hot Meals" group divider) */
+.data-table tbody tr.section-header {
+    @apply bg-gray-50 hover:bg-gray-50;
+    @apply dark:bg-neutral-800/50;
+}
+
+.data-table tbody tr.section-header td {
+    @apply text-xs font-semibold uppercase tracking-wider text-gray-500 py-2;
+}
+
+/* Sortable column header */
+.data-table th[data-sortable] {
+    @apply cursor-pointer select-none;
+}
+
+.data-table th[data-sortable]:hover {
+    @apply text-gray-700;
+    @apply dark:text-neutral-300;
+}
+
+/* Accordion detail row (expanded order detail, etc.) */
+.data-table tbody tr.detail-row td {
+    @apply bg-gray-50 p-4;
+    @apply dark:bg-neutral-800/50;
+}
+
+/* Sticky first column for wide tables */
+.data-table-sticky-col th:first-child,
+.data-table-sticky-col td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 10;
+    @apply bg-white;
+    @apply dark:bg-neutral-800;
+}
+
+.data-table-sticky-col thead th:first-child {
+    @apply bg-gray-50;
+    @apply dark:bg-neutral-700;
+    z-index: 11;
+}
+
+/* Subtle shadow to indicate the column is pinned */
+.data-table-sticky-col th:first-child::after,
+.data-table-sticky-col td:first-child::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -4px;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.04), transparent);
+    pointer-events: none;
+}
+
+/* ===================================
+   FILE LIST INPUT COMPONENT
+   =================================== */
+
+.file-list {
+    @apply space-y-3;
+}
+
+.file-list-item {
+    @apply flex items-center gap-2;
+}
+
+.file-list-input {
+    @apply flex-1 py-2 px-3 text-sm border-gray-200 rounded-lg bg-gray-50;
+    @apply dark:bg-neutral-800 dark:border-neutral-700 dark:text-neutral-200;
+    @apply focus:border-blue-500 focus:ring-blue-500 focus:bg-white dark:focus:bg-neutral-800;
+}
+
+.file-list-action {
+    @apply flex items-center justify-center size-9 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg border border-gray-200 bg-white transition-colors cursor-pointer;
+    @apply dark:text-neutral-400 dark:hover:text-neutral-200 dark:hover:bg-neutral-700 dark:bg-neutral-800 dark:border-neutral-700;
+}
+
+.file-list-add {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-gray-900 mt-2 px-1 cursor-pointer;
+    @apply dark:text-neutral-400 dark:hover:text-neutral-200;
+}
+
+.file-list-heading {
+    @apply text-sm font-semibold text-gray-900 mb-1;
+    @apply dark:text-white;
+}
+
+.file-list-description {
+    @apply text-xs text-gray-500 mb-3;
+    @apply dark:text-neutral-400;
+}
+
+/* ===================================
+   EMPTY STATES
+   =================================== */
+
+/* Empty state - centered content card for zero-data pages */
+.empty-state {
+    @apply flex flex-col items-center justify-center text-center p-8 md:p-12;
+}
+
+.empty-state .empty-state-icon {
+    @apply text-5xl text-gray-300 mb-4;
+    @apply dark:text-neutral-600;
+}
+
+.empty-state h2,
+.empty-state h3 {
+    @apply text-lg font-semibold text-gray-800 mb-2;
+    @apply dark:text-neutral-200;
+}
+
+.empty-state p {
+    @apply text-sm text-gray-500 mb-6 max-w-sm;
+    @apply dark:text-neutral-400;
+}
+
+/* ===================================
+   INSTRUCTION CARD
+   =================================== */
+
+.instruction-title {
+    @apply text-lg font-medium text-gray-800;
+    @apply dark:text-neutral-200;
+}
+
+.instruction-text {
+    @apply text-sm text-gray-600 mt-1;
+    @apply dark:text-neutral-400;
+}
+
+/* ===================================
+   ACCORDION
+   =================================== */
+
+.accordion-toggle {
+    @apply inline-flex items-center gap-x-2 py-2 text-sm font-medium text-gray-600 hover:text-gray-800;
+    @apply focus:outline-none focus:text-gray-800;
+    @apply dark:text-neutral-400 dark:hover:text-neutral-200;
+}
+
+.example-code-block {
+    @apply mt-2 bg-gray-50 rounded-lg p-4 font-mono text-sm block whitespace-pre-line;
+    @apply dark:bg-neutral-800 dark:text-neutral-300;
+}
+
+/* ===================================
+   ALERTS
+   =================================== */
+
+/* Base alert */
+.alert {
+    @apply flex items-start gap-3 text-sm rounded-lg p-4;
+}
+
+.alert-icon {
+    @apply shrink-0 size-4 mt-0.5;
+}
+
+.alert-success {
+    @apply bg-success-50 border border-success-200 text-success-800;
+    @apply dark:bg-success-900/20 dark:border-success-800 dark:text-success-400;
+}
+
+.alert-warning {
+    @apply bg-warning-50 border border-warning-200 text-warning-800;
+    @apply dark:bg-warning-900/20 dark:border-warning-800 dark:text-warning-400;
+}
+
+.alert-error {
+    @apply bg-error-50 border border-error-200 text-error-800;
+    @apply dark:bg-error-900/20 dark:border-error-800 dark:text-error-400;
+}
+
+.alert-info {
+    @apply bg-info-50 border border-info-200 text-info-800;
+    @apply dark:bg-info-900/20 dark:border-info-800 dark:text-info-400;
+}
+
+/* ===================================
+   TEXT LINKS
+   =================================== */
+
+/* Text link - used for inline actions (table actions, etc.) */
+.text-link {
+    @apply text-sm font-medium text-primary-600 hover:text-primary-800;
+    @apply focus:outline-none focus:text-primary-800;
+    @apply dark:text-primary-400 dark:hover:text-primary-300 dark:focus:text-primary-300;
+}
+
+.text-link-danger {
+    @apply text-sm font-medium text-error-600 hover:text-error-800;
+    @apply focus:outline-none focus:text-error-800;
+    @apply dark:text-error-400 dark:hover:text-error-300 dark:focus:text-error-300;
+}
+
+/* ===================================
+   SKELETON LOADERS
+   =================================== */
+
+/* Skeleton loading placeholder */
+.skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+    @apply dark:bg-neutral-700;
+}
+
+.skeleton-text {
+    @apply h-4 rounded;
+}
+
+.skeleton-text-sm {
+    @apply h-3 rounded;
+}
+
+/* ===================================
+   PAGINATION
+   =================================== */
+
+/* Pagination container */
+.pagination {
+    @apply flex items-center justify-between px-6 py-3;
+}
+
+.pagination-info {
+    @apply text-sm text-gray-500;
+    @apply dark:text-neutral-400;
+}
+
+.pagination-controls {
+    @apply flex items-center gap-1;
+}
+
+.pagination-btn {
+    @apply inline-flex items-center justify-center size-8 text-sm rounded-lg;
+    @apply text-gray-500 hover:bg-gray-100;
+    @apply disabled:opacity-50 disabled:pointer-events-none;
+    @apply dark:text-neutral-400 dark:hover:bg-neutral-700;
+}
+
+.pagination-btn.active {
+    @apply bg-primary-600 text-white hover:bg-primary-700;
+    @apply dark:bg-primary-500;
+}
+
+/* ===================================
+   TOOLBAR
+   =================================== */
+
+/* Toolbar - horizontal bar for search, filters, actions above content */
+.toolbar {
+    @apply flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-4;
+}
+
+.toolbar-search {
+    @apply flex-1;
+}
+
+/* Search input with leading icon needs extra left padding.
+   Uses !important because global input[type="text"] rule sets px-4. */
+.toolbar-search input {
+    padding-inline-start: 2.75rem !important;
+}
+
+/* Active filter pill - shown when a filter is applied, clearable */
+.filter-pill {
+    @apply inline-flex items-center gap-x-1.5 px-3 py-1 text-xs font-medium rounded-full;
+    @apply bg-primary-50 text-primary-700 border border-primary-200;
+    @apply dark:bg-primary-900/20 dark:text-primary-300 dark:border-primary-800;
+}
+
+.filter-pill button {
+    @apply p-0 border-none bg-transparent text-primary-400 hover:text-primary-600;
+    @apply dark:text-primary-500 dark:hover:text-primary-300;
+}
+
+/* ===================================
+   PROMPT INPUT
+   =================================== */
+
+.prompt-input-container {
+    @apply border border-gray-200 rounded-xl bg-white overflow-hidden;
+    @apply focus-within:ring-2 focus-within:ring-primary-500 focus-within:border-primary-500;
+    @apply dark:bg-neutral-900 dark:border-neutral-700;
+}
+
+.prompt-textarea {
+    @apply w-full p-4 border-0 bg-transparent text-sm resize-none;
+    @apply placeholder-gray-400 text-gray-900;
+    @apply focus:ring-0 focus:outline-none;
+    @apply dark:text-neutral-200 dark:placeholder-neutral-500;
+}
+
+/* ===================================
+   STICKY FOOTER
+   =================================== */
+
+/* Sticky footer - persistent action bar at bottom of viewport */
+.sticky-footer {
+    @apply fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 shadow-lg z-50;
+    @apply dark:bg-neutral-900 dark:border-neutral-700;
+}
+
+.sticky-footer-inner {
+    @apply flex flex-col sm:flex-row items-center justify-between gap-3 p-4;
+}
+
+.sticky-footer-info {
+    @apply flex flex-wrap items-center gap-2 text-sm text-gray-600;
+    @apply dark:text-neutral-400;
+}
+
+.sticky-footer-actions {
+    @apply flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto;
+}
+
+/* ===================================
+   AI FIELD INDICATORS
+   =================================== */
+
+/* Agent-populated field - track-changes style indicator for AI-generated values */
+
+/* Row wrapper for a field that was populated by the AI agent, pending confirmation */
+.ai-field {
+    @apply bg-primary-50 rounded px-2 py-1;
+    @apply dark:bg-primary-900/20;
+}
+
+/* When ai-field is used on a nutrition-list-row, suppress its own rounding
+   because the parent .nutrition-list handles rounding via overflow-hidden */
+.nutrition-list-row.ai-field {
+    @apply rounded-none;
+}
+
+/* The sparkle icon shown next to agent-populated values */
+.ai-field-icon {
+    @apply text-primary-400 text-xs;
+    @apply dark:text-primary-500;
+}
+
+/* Field after user has confirmed the agent value */
+.ai-field-confirmed {
+    @apply bg-transparent px-2 py-1;
+}
+
+.ai-field-confirmed-icon {
+    @apply text-success-500 text-xs;
+}
+
+/* Text label for agent-populated field status */
+.ai-field-label {
+    @apply text-xs text-primary-500;
+    @apply dark:text-primary-400;
+}
+
+.ai-field-confirmed-label {
+    @apply text-xs text-gray-400;
+    @apply dark:text-neutral-500;
+}
+
+/* Callout for fields defaulted to zero - more prominent warning */
+.ai-field-zero-callout {
+    @apply bg-warning-50 border border-warning-200 rounded p-2 text-sm mt-1;
+    @apply dark:bg-warning-900/20 dark:border-warning-800;
+}
+
+/* ===================================
+   NUTRITION LIST
+   =================================== */
+
+/* Nutrition-label style list with striped rows */
+.nutrition-list {
+    @apply border border-gray-200 rounded-md overflow-hidden;
+    @apply dark:border-neutral-700;
+}
+
+.nutrition-list-row {
+    @apply flex items-center justify-between py-2.5 px-3 text-sm;
+    @apply border-b border-gray-100 last:border-b-0;
+    @apply dark:border-neutral-700;
+}
+
+.nutrition-list-row:nth-child(even) {
+    @apply bg-gray-50;
+    @apply dark:bg-neutral-800/50;
+}
+
+.nutrition-list-label {
+    @apply font-medium text-gray-700;
+    @apply dark:text-neutral-300;
+}
+
+.nutrition-list-value {
+    @apply flex items-center gap-2 text-gray-900;
+    @apply dark:text-neutral-200;
+}
+
+/* Borderless number input that looks like plain text until focused */
+/* Inline number input styled with subtle background, no border */
+/* Borderless number input with subtle tan background */
+/* Uses input[type] prefix to beat the global input selector specificity */
+/* Nutrition input with inline unit suffix */
+/* Container wraps the input + unit label into a single visual element */
+.nutrition-input-group {
+    @apply inline-flex items-center rounded relative;
+    background-color: color-mix(in srgb, var(--color-secondary-200) 40%, transparent);
+    mix-blend-mode: multiply;
+}
+
+.nutrition-input-group:hover {
+    outline: 1px solid var(--color-gray-300);
+    outline-offset: -1px;
+}
+
+.nutrition-input-group:focus-within {
+    background-color: white;
+    mix-blend-mode: normal;
+    outline: none;
+    box-shadow: 0 0 0 1px var(--color-primary-400);
+}
+
+/* The number input inside the group */
+input[type="number"].nutrition-input {
+    @apply w-[4ch] text-right text-sm text-gray-900 bg-transparent;
+    padding: 0.25rem 0 0.25rem 0.375rem !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    -moz-appearance: textfield;
+}
+
+input[type="number"].nutrition-input:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Unit suffix label inside the group */
+.nutrition-unit {
+    @apply text-xs text-gray-400 pe-1.5 ps-0.5 select-none pointer-events-none;
+    @apply dark:text-neutral-500;
+}
+
+/* Hide number input spinners */
+input[type="number"].nutrition-input::-webkit-outer-spin-button,
+input[type="number"].nutrition-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ===================================
+   ISSUES SIDEBAR
+   =================================== */
+
+/* Persistent right-side panel for issue tracking */
+.issues-sidebar {
+    @apply sticky top-6 max-h-[calc(100vh-8rem)] overflow-y-auto;
+}
+
+.issues-sidebar-header {
+    @apply flex items-center justify-between mb-3;
+}
+
+.issues-sidebar-title {
+    @apply flex items-center gap-2 font-semibold text-gray-800;
+    @apply dark:text-neutral-200;
+}
+
+/* Individual issue item - clickable card-like row */
+.issue-item {
+    @apply flex items-start gap-2 py-2 px-3 -mx-3 rounded-md cursor-pointer transition-colors;
+    @apply hover:bg-gray-50;
+    @apply dark:hover:bg-neutral-800;
+}
+
+.issue-item-icon {
+    @apply shrink-0 mt-0.5;
+}
+
+.issue-item-content {
+    @apply flex-1 min-w-0;
+}
+
+.issue-item-description {
+    @apply text-sm text-gray-700;
+    @apply dark:text-neutral-300;
+}
+
+.issue-item-action {
+    @apply text-xs text-gray-500 mt-0.5;
+    @apply dark:text-neutral-400;
+}
+
+.issue-item-resolved .issue-item-description {
+    @apply text-gray-400 line-through;
+    @apply dark:text-neutral-500;
+}
+
+.issue-item-resolved .issue-item-action {
+    @apply hidden;
+}
+
+/* All-resolved success state */
+.issues-sidebar-resolved {
+    @apply flex items-center gap-2 p-3 text-sm text-success-600;
+    @apply dark:text-success-400;
+}
+
+/* ===================================
+   TAG GROUPS
+   =================================== */
+
+/* Tag group - inline row: label + pill badges + add button */
+.tag-group {
+    @apply flex flex-wrap items-center gap-2 py-2 border-b border-gray-100 last:border-b-0;
+    @apply dark:border-neutral-700;
+}
+
+.tag-group-label {
+    @apply text-xs uppercase tracking-wide text-gray-500 font-medium min-w-[7rem];
+    @apply dark:text-neutral-400;
+}
+
+/* Removable badge - badge with an X close button */
+.badge-removable {
+    @apply inline-flex items-center gap-x-1;
+}
+
+.badge-removable button {
+    @apply p-0 border-none bg-transparent text-current opacity-60;
+    background-color: transparent !important;
+}
+
+.badge-removable button:hover {
+    @apply opacity-100;
+    background-color: transparent !important;
+}
+
+/* ===================================
+   MEAL TYPE INDICATORS
+   Used on meal name cells to indicate hot vs cold meal type.
+   Icon + colored text applied to the meal name itself.
+   =================================== */
+
+.meal-label-hot {
+    @apply text-orange-700;
+    @apply dark:text-orange-400;
+}
+
+.meal-label-hot .meal-type-icon {
+    @apply text-orange-500 me-1.5;
+    @apply dark:text-orange-400;
+}
+
+.meal-label-cold {
+    @apply text-blue-700;
+    @apply dark:text-cyan-400;
+}
+
+.meal-label-cold .meal-type-icon {
+    @apply text-blue-500 me-1.5;
+    @apply dark:text-cyan-400;
+}
+
+/* Hot/Cold toggle button group */
+.meal-type-toggle {
+    @apply px-2.5 py-1 text-xs font-medium text-gray-400 cursor-pointer transition-colors;
+    @apply dark:text-neutral-500;
+    background: transparent;
+}
+
+.meal-type-toggle:first-child {
+    @apply rounded-s-full ps-3;
+}
+
+.meal-type-toggle:last-child {
+    @apply rounded-e-full pe-3;
+}
+
+.meal-type-toggle-hot.active {
+    @apply text-orange-700 bg-orange-50;
+    @apply dark:text-orange-400 dark:bg-orange-900/20;
+}
+
+.meal-type-toggle-cold.active {
+    @apply text-blue-700 bg-blue-50;
+    @apply dark:text-cyan-400 dark:bg-cyan-900/20;
+}
+
+/* ===================================
+   COMPARISON PANEL
+   =================================== */
+
+/* Side-by-side comparison layout for duplicate resolution */
+.comparison-panel {
+    @apply grid sm:grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200;
+    @apply dark:bg-neutral-800 dark:border-neutral-700;
+}
+
+.comparison-column {
+    @apply bg-white rounded-md p-4;
+    @apply dark:bg-neutral-900;
+}
+
+.comparison-intro {
+    @apply text-sm text-gray-600 col-span-full mb-1;
+    @apply dark:text-neutral-400;
+}
+
+.comparison-meal-title {
+    @apply font-semibold text-gray-800;
+    @apply dark:text-neutral-200;
+}
+
+.comparison-meal-details {
+    @apply text-sm text-gray-500;
+    @apply dark:text-neutral-400;
+}
+
+.comparison-meta {
+    @apply text-xs text-gray-400 mt-2;
+    @apply dark:text-neutral-500;
+}
+
+
+
+.comparison-column-header {
+    @apply text-xs uppercase tracking-wide text-gray-500 font-medium mb-3;
+    @apply dark:text-neutral-400;
+}
+
+.comparison-actions {
+    @apply flex flex-wrap items-center gap-3 pt-4 col-span-full;
+}
+
+/* ===================================
+   SIDEBAR NAVIGATION
+   =================================== */
+
+/* Sidebar container - replaces utility class soup on #application-sidebar */
+.app-sidebar {
+    @apply fixed top-0 start-0 bottom-0 z-[60] w-64;
+    @apply bg-white border-e border-gray-200 pt-7 pb-10 overflow-y-auto;
+    @apply hidden lg:block;
+    @apply dark:bg-neutral-900 dark:border-neutral-700;
+    /* Preline overlay behavior must be in HTML */
+    /* @apply hs-overlay [--auto-close:lg] hs-overlay-open:translate-x-0 -translate-x-full; */
+    @apply transition-all duration-300 transform lg:translate-x-0 lg:end-auto lg:bottom-0;
+}
+
+/* Scrollbar styling */
+.app-sidebar::-webkit-scrollbar {
+    width: 0.5rem;
+}
+
+.app-sidebar::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-gray-300 dark:bg-neutral-500;
+}
+
+.app-sidebar::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-neutral-700;
+}
+
+.app-sidebar-header {
+    @apply px-6 mb-6;
+}
+
+.app-sidebar-brand {
+    @apply flex-none text-xl font-semibold text-gray-900;
+    @apply dark:text-white;
+}
+
+.app-sidebar-nav {
+    @apply p-6 w-full flex flex-col flex-wrap;
+}
+
+.sidebar-nav-list {
+    @apply space-y-1.5 list-none m-0 p-0;
+}
+
+.sidebar-nav-item.disabled {
+    @apply opacity-50 pointer-events-none;
+}
+
+.sidebar-nav-item {
+    @apply flex items-center gap-x-3.5 py-2 px-2.5 text-sm text-gray-700 rounded-lg hover:bg-gray-100;
+    @apply dark:text-gray-400 dark:hover:bg-neutral-700 dark:hover:text-gray-300;
+}
+
+.sidebar-nav-item:focus-visible {
+    @apply outline-none ring-2 ring-gray-300 dark:ring-neutral-600;
+}
+
+.sidebar-nav-item.active,
+.sidebar-nav-item[aria-current="page"] {
+    @apply bg-gray-100 text-gray-900;
+    @apply dark:bg-neutral-700 dark:text-white;
+}
+
+.sidebar-nav-section {
+    @apply block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 ml-2.5;
+    @apply dark:text-neutral-500;
+}
+
+/* Accordion toggles are inline text buttons, not action buttons.
+   Strip heavy hover/focus styling inherited from global button rules or Preline. */
+.hs-accordion-toggle {
+    @apply bg-transparent border-transparent rounded-md px-2 py-1;
+    @apply hover:bg-gray-100 hover:text-gray-900;
+    @apply focus:ring-0 focus:ring-offset-0;
+    @apply focus-visible:ring-1 focus-visible:ring-primary-300 focus-visible:ring-offset-0;
+    @apply dark:hover:bg-neutral-800 dark:hover:text-neutral-200;
+    background-color: transparent !important;
+}
+
+.hs-accordion-toggle:hover {
+    background-color: var(--color-gray-100) !important;
+}
+
+/* Accordion Active State */
+.hs-accordion.active>.hs-accordion-toggle {
+    @apply text-primary-600 hover:bg-transparent;
+
+    @apply dark:text-primary-400 dark:hover:bg-transparent;
+}
+
+/* Accordion Chevron Toggling */
+/* Accordion Chevron Toggling - Robust Method */
+.accordion-chevron-up {
+    display: none !important;
+}
+
+.accordion-chevron-down {
+    display: block !important;
+}
+
+.hs-accordion.active .accordion-chevron-up {
+    display: block !important;
+}
+
+.hs-accordion.active .accordion-chevron-down {
+    display: none !important;
+}
+
+/* Theme Toggle Icons - Robust Method */
+/* Default (Light Mode): Show Moon, Hide Sun */
+.theme-icon-moon {
+    display: block !important;
+}
+
+.theme-icon-sun {
+    display: none !important;
+}
+
+/* Dark Mode: Hide Moon, Show Sun */
+:is(.dark .theme-icon-moon) {
+    display: none !important;
+}
+
+:is(.dark .theme-icon-sun) {
+    display: block !important;
+}
+
+/* ===================================
+   PROMPT INPUT COMPONENT
+   =================================== */
+
+.prompt-input-container {
+    @apply shadow-xs transition-shadow duration-200;
+    overflow: hidden;
+}
+
+.prompt-input-container:focus-within {
+    @apply ring-2 ring-primary-500/20 border-primary-500;
+    @apply dark:border-primary-500 dark:ring-primary-500/20;
+}
+
+.prompt-textarea {
+    @apply resize-none overflow-hidden max-h-[300px] outline-none;
+    field-sizing: content;
+    /* Modern auto-resize */
+}
+
+/* Remove default textarea border when inside prompt container */
+/* Remove default textarea border/ring when inside prompt container.
+   Uses !important because global textarea rule has competing specificity. */
+.prompt-input-container textarea {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    border-radius: 0 !important;
+}
+
+.prompt-input-container textarea:focus {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    --tw-ring-shadow: none !important;
+}
+
+.prompt-toolbar {
+    @apply rounded-b-xl;
+}
+
+.category-chip {
+    @apply inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors whitespace-nowrap border border-transparent;
+    @apply dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700 dark:border-neutral-700;
+    @apply focus:outline-none focus:ring-2 focus:ring-gray-300 dark:focus:ring-neutral-600;
+}
+
+.category-chip.active {
+    @apply bg-primary-100 text-primary-800 border-primary-200;
+    @apply dark:bg-primary-900/30 dark:text-primary-300 dark:border-primary-800;
+}
+
+/* ===================================
+   CHAT INTERFACE
+   =================================== */
+
+.chat-bubble-user {
+    @apply bg-primary-600 text-white p-3 rounded-2xl rounded-tr-none max-w-[80%] shadow-sm;
+    color: #ffffff !important;
+}
+
+.chat-bubble-user * {
+    color: #ffffff !important;
+}
+
+.chat-bubble-ai {
+    @apply bg-white border border-gray-200 p-4 rounded-2xl rounded-tl-none max-w-[80%] shadow-sm;
+    @apply dark:bg-neutral-800 dark:border-neutral-700 dark:text-gray-200;
+}
+
+.chat-avatar-ai {
+    @apply flex-shrink-0 size-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-xs;
+    @apply dark:bg-primary-900/30 dark:text-primary-400;
+}
+
+/* ===================================
+   BUTTONS & CONTROLS
+   =================================== */
+
+.btn-icon {
+    /* Icon button base */
+    @apply p-0 bg-transparent text-gray-500 border-transparent;
+
+    /* Icon button specific styles */
+    @apply inline-flex flex-shrink-0 justify-center items-center size-8 rounded-lg transition-colors;
+    @apply hover:bg-gray-100;
+    @apply focus:z-10 focus:outline-none focus:ring-2 focus:ring-gray-200;
+    @apply dark:text-neutral-500 dark:hover:bg-neutral-800 dark:focus:ring-neutral-700;
+}
+
+.btn-icon-primary {
+    /* Primary icon button */
+    @apply p-0 border-transparent;
+
+    /* Styles */
+    @apply inline-flex flex-shrink-0 justify-center items-center size-8 rounded-lg text-white bg-primary-600 transition-colors;
+    @apply hover:bg-primary-700;
+    @apply focus:z-10 focus:outline-none focus:ring-2 focus:ring-primary-500;
+}
+
+.btn-dark-mode-toggle,
+.dark-mode-toggle {
+    @apply p-2 rounded-full bg-transparent text-gray-600 transition-colors border-none;
+    @apply hover:bg-gray-200;
+    @apply dark:text-neutral-400 dark:hover:bg-neutral-700;
+}
+
+.btn-model-selector,
+.dropdown-btn {
+    /* Reset base button styles */
+    @apply py-2 px-3 bg-white text-gray-800 border-gray-200;
+
+    /* Selector styles */
+    @apply inline-flex items-center gap-x-2 text-xs font-medium rounded-lg border shadow-sm transition-colors;
+    @apply hover:bg-gray-50;
+    @apply focus:outline-none focus:bg-gray-50;
+    @apply dark:bg-neutral-800 dark:border-neutral-700 dark:text-white dark:hover:bg-neutral-700 dark:focus:bg-neutral-700;
+}
+
+/* ===================================
+   DROPDOWNS
+   =================================== */
+
+.dropdown-menu {
+    transition-property: opacity, margin;
+    @apply duration-300 opacity-0 hidden min-w-[15rem] bg-white shadow-md rounded-lg p-2 mt-2;
+    @apply dark:bg-neutral-800 dark:border dark:border-neutral-700 dark:divide-neutral-700;
+}
+
+.hs-dropdown.open>.dropdown-menu,
+.hs-dropdown.hs-dropdown-open>.dropdown-menu {
+    opacity: 1;
+    display: block;
+}
+
+.dropdown-item {
+    @apply flex items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:outline-none focus:bg-gray-100;
+    @apply dark:text-neutral-400 dark:hover:bg-neutral-700 dark:hover:text-neutral-300 dark:focus:bg-neutral-700;
+}
+
+/* ===================================
+   CALENDAR WIDGET
+   =================================== */
+
+.calendar-widget {
+    @apply inline-flex flex-col items-center w-10 rounded overflow-hidden border border-gray-300 leading-none;
+}
+
+.calendar-month {
+    @apply w-full bg-primary-600 text-white text-[9px] font-bold uppercase tracking-wider text-center py-0.5;
+}
+
+.calendar-day {
+    @apply w-full bg-white text-gray-800 text-sm font-semibold text-center py-0.5;
+}
+
+/* ===================================
+   TAG CONTAINER
+   =================================== */
+
+.tag-container {
+    @apply flex flex-wrap gap-1;
+}
+
+/* ===================================
+   TOOLBAR SEARCH INPUT
+   =================================== */
+
+.toolbar-search-input {
+    @apply block w-full shadow-sm rounded-md border-gray-200 focus:border-primary-500 focus:ring-primary-500;
+    @apply dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400;
+    padding-inline-start: 2.75rem;
+    /* Space for icon */
+}
+
+/* ===================================
+   TAB NAVIGATION
+   =================================== */
+
+/* Tab nav container */
+.tab-nav {
+    @apply flex gap-x-1;
+}
+
+/* Individual tab button */
+.tab-nav-item {
+    @apply py-3 px-4 inline-flex items-center gap-x-2 text-sm whitespace-nowrap;
+    @apply border-b-2 border-transparent;
+    @apply text-gray-500;
+    @apply hover:text-primary-600 hover:border-gray-300;
+    @apply focus:outline-none focus:text-primary-600;
+    @apply disabled:opacity-50 disabled:pointer-events-none;
+    @apply dark:text-neutral-400 dark:hover:text-primary-400;
+    background: transparent !important;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0 !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+}
+
+/* Active tab state -- override Preline's default bg */
+.tab-nav-item.active,
+.tab-nav-item[aria-selected="true"] {
+    @apply font-semibold text-primary-600 border-primary-600;
+    @apply dark:text-primary-400 dark:border-primary-400;
+    background: transparent !important;
+}
+
+/* ===================================
+   ASSIGNMENT SELECT
+   =================================== */
+
+.assignment-select {
+    @apply block w-full border-gray-200 rounded-lg text-sm disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600;
+    @apply py-2 px-3;
+    @apply focus:border-blue-500 focus:ring-blue-500;
+}
+
+.assignment-select.assignment-modified {
+    @apply border-orange-200 bg-orange-50 text-orange-800 dark:bg-orange-900/20 dark:border-orange-800 dark:text-orange-300;
+}
+
+/* ===================================
+   FILTER TAGS
+   =================================== */
+
+.assignment-filter-tag {
+    @apply inline-flex items-center gap-x-2 py-1.5 px-3 rounded-full text-sm font-medium border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 focus:outline-none focus:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-800 dark:border-neutral-700 dark:text-white dark:hover:bg-neutral-700 dark:focus:bg-neutral-700;
+}
+
+.assignment-filter-tag.active {
+    @apply border-blue-600 bg-blue-600 text-white hover:bg-blue-700 focus:bg-blue-700 dark:border-blue-500 dark:bg-blue-500 dark:hover:bg-blue-600;
+}
+
+.assignment-filter-count {
+    @apply inline-flex items-center justify-center size-5 rounded-full text-xs font-semibold bg-gray-100 text-gray-800 dark:bg-neutral-700 dark:text-neutral-400;
+}
+
+.assignment-filter-tag.active .assignment-filter-count {
+    @apply bg-white/20 text-white;
+}

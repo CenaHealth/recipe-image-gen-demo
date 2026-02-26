@@ -1,0 +1,23 @@
+{
+	"name": "haven-tailwind-theme",
+	"version": "1.0.0",
+	"main": "index.js",
+	"scripts": {
+		"build": "vite build",
+		"dev": "vite"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"description": "",
+	"dependencies": {
+		"@tailwindcss/cli": "^4.1.18",
+		"preline": "^4.0.1",
+		"tailwindcss": "^4.1.18"
+	},
+	"devDependencies": {
+		"@tailwindcss/vite": "^4.1.18",
+		"vite": "^7.3.1",
+		"vite-plugin-html-inject": "^1.1.2"
+	}
+}
